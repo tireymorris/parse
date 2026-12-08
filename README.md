@@ -1,15 +1,15 @@
-# parse.ts
+# @tireymorris/parse
 
 Small parser combinators for validating `unknown` values at runtime. No dependencies.
 
 ```bash
-npm install parse.ts
+npm install @tireymorris/parse
 ```
 
 A `Parser<T>` is a function that takes an `unknown` value and returns it as `T`, or throws.
 
 ```ts
-import parse from "parse.ts";
+import parse from "@tireymorris/parse";
 
 const parseModel = parse.object({
   name: parse.string(),

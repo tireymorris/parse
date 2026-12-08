@@ -1,5 +1,5 @@
 {
-  "name": "parse.ts",
+  "name": "@tireymorris/parse",
   "version": "1.0.0",
   "description": "Small parser combinators for validating unknown values at runtime",
   "type": "module",
@@ -30,5 +30,8 @@
   "homepage": "https://github.com/tireymorris/parse.ts#readme",
   "bugs": {
     "url": "https://github.com/tireymorris/parse.ts/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
