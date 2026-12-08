@@ -1,6 +1,6 @@
 {
   "name": "@tireymorris/parse",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Small parser combinators for validating unknown values at runtime",
   "type": "module",
   "exports": {
