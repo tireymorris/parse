@@ -25,11 +25,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tireymorris/parse.ts.git"
+    "url": "git+https://github.com/tireymorris/parse.git"
   },
-  "homepage": "https://github.com/tireymorris/parse.ts#readme",
+  "homepage": "https://github.com/tireymorris/parse#readme",
   "bugs": {
-    "url": "https://github.com/tireymorris/parse.ts/issues"
+    "url": "https://github.com/tireymorris/parse/issues"
   },
   "publishConfig": {
     "access": "public"
