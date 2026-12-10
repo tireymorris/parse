@@ -5,6 +5,7 @@ import { isParseError } from "../src/errors.ts";
 import {
   parseAs,
   parseBoolean,
+  parseLiteral,
   parseNumber,
   parseString,
 } from "../src/scalars.ts";
@@ -44,6 +45,12 @@ describe("parse.or", () => {
   test("uses the earliest matching parser when several accept", () => {
     const parseLength = mapParser(parseString(), (value) => value.length);
     expect(parseOr(parseLength, parseString())("abc")).toBe(3);
+  });
+
+  test("lists every expected literal when no literal accepts", () => {
+    expect(() =>
+      parseOr(parseLiteral("a"), parseLiteral("b"))("c"),
+    ).toThrow('Invalid value: expected "a" or "b", received string');
   });
 
   test("lists every expected type when no parser accepts", () => {

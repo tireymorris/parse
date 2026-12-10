@@ -33,11 +33,22 @@ The package exports one object, `parse`, as both the default and a named export.
 | `parse.string()` | a string |
 | `parse.number()` | a number other than `NaN` |
 | `parse.boolean()` | a boolean |
+| `parse.literal(value)` | exactly `value` — a string, number, boolean, bigint, `null` or `undefined` — compared with `Object.is` |
 | `parse.as(isT, expected?)` | any value the type guard `isT` accepts; `expected` names the type in error messages |
 
 ```ts
 const isDate = (value: unknown): value is Date => value instanceof Date;
 const parseDate = parse.as(isDate, "Date");
+```
+
+`parse.literal` narrows to the exact value, so it can discriminate objects and express nullable fields:
+
+```ts
+const parseShape = parse.or(
+  parse.object({ kind: parse.literal("circle"), radius: parse.number() }),
+  parse.object({ kind: parse.literal("square"), side: parse.number() }),
+);
+const parseName = parse.or(parse.string(), parse.literal(null)); // Parser<string | null>
 ```
 
 ### Collections

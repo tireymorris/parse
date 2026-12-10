@@ -15,6 +15,7 @@ describe("package exports", () => {
       "as",
       "boolean",
       "isError",
+      "literal",
       "map",
       "number",
       "object",
@@ -50,5 +51,23 @@ describe("inferred types", () => {
     void [narrowedId, narrowedNick];
 
     expect([id, nick]).toEqual([1, undefined]);
+  });
+
+  test("literal fields carry their literal types", () => {
+    const parseShape = parse.object({
+      kind: parse.literal("circle"),
+      radius: parse.number(),
+    });
+    const shape = parseShape({ kind: "circle", radius: 1 });
+
+    const kind: "circle" = shape.kind;
+    // @ts-expect-error kind is exactly "circle"
+    const otherKind: "square" = shape.kind;
+    void otherKind;
+
+    const parseVersion = parse.or(parse.literal(1), parse.literal(2));
+    const version: 1 | 2 = parseVersion(2);
+
+    expect([kind, version]).toEqual(["circle", 2]);
   });
 });

@@ -11,6 +11,23 @@ export function parseAs<T>(isT: Validator<T>, expected?: string): Parser<T> {
   };
 }
 
+export function parseLiteral<
+  const T extends string | number | boolean | bigint | null | undefined,
+>(expected: T): Parser<T> {
+  return parseAs(
+    (value): value is T => Object.is(value, expected),
+    literalName(expected),
+  );
+}
+
+function literalName(
+  value: string | number | boolean | bigint | null | undefined,
+): string {
+  if (typeof value === "string") return JSON.stringify(value);
+  if (typeof value === "bigint") return `${value}n`;
+  return String(value);
+}
+
 export const parseString = () => parseAs(isString, "string");
 export const parseNumber = () => parseAs(isNumber, "number");
 export const parseBoolean = () => parseAs(isBoolean, "boolean");

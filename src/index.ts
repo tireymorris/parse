@@ -4,6 +4,7 @@ import { isParseError } from "./errors.ts";
 import {
   parseAs,
   parseBoolean,
+  parseLiteral,
   parseNumber,
   parseString,
 } from "./scalars.ts";
@@ -12,6 +13,7 @@ export const parse = {
   string: parseString,
   number: parseNumber,
   boolean: parseBoolean,
+  literal: parseLiteral,
   as: parseAs,
   map: mapParser,
   arrayOf: parseArrayOf,
